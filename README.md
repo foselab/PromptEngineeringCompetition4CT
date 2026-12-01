@@ -9,6 +9,7 @@ The goal of the competition is to evaluate how well prompts can guide Large Lang
 ![Competition workflow](assets/Workflow.png)
 
 **Development model:** [`qwen3.5:9b`](https://ollama.com/library/qwen3.5:9b) 
+
 **Submission deadline:** January 15, 2027 (Anywhere on Earth, UTC−12)
 
 ## How to participate
