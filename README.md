@@ -1,12 +1,27 @@
 # Prompt Engineering for IPM Derivation Competition
 
-This repository contains the public materials for the **Prompt Engineering for IPM Derivation Competition**, a proposed challenge for the ICST 2027 Challenge Competition Track.
+This repository contains the public materials for the **Prompt Engineering for IPM Derivation Competition**, part of the **ICST 2027 Challenge Competition Track**. See the [official ICST competition page](https://conf.researchr.org/track/icst-2027/icst-2027-challenge-competition-track#pagetab-52caa0de-672f-4509-83df-dd371c84e364) for participation rules, submission instructions, and updates.
 
 The goal of the competition is to evaluate how well prompts can guide Large Language Models (LLMs) in deriving **Input Parameter Models (IPMs)** from textual specifications of **Systems Under Test (SUTs)**:
 - Participants submit their prompts 
 - The competition infrastructure runs those prompts on benchmark specifications and evaluates the generated IPMs against reference models
 
 ![Competition workflow](assets/Workflow.png)
+
+**Development model:** [`qwen3.5:9b`](https://ollama.com/library/qwen3.5:9b) 
+**Submission deadline:** January 15, 2027 (Anywhere on Earth, UTC−12)
+
+## How to participate
+
+By **January 15, 2027 (AoE)**, email your prompt template and the name you want shown in the public ranking to **all three organizers**:
+
+- Andrea Bombarda, University of Bergamo: <andrea.bombarda@unibg.it>
+- Jaganmohan Chandrasekaran, Kennesaw State University: <jchandr2@kennesaw.edu>
+- Erin Lanus, Virginia Tech: <lanus@vt.edu>
+
+Include the literal placeholder `{SPECIFICATION}` at least once. The runner replaces every occurrence with the SUT specification for the benchmark being evaluated. Submit the prompt template rather than the ACTS files generated during development.
+
+**Short paper:** Participants may prepare a short paper which should describe the prompt engineering strategy, evaluation, and lessons learned. This paper must be submitted within the Competition report submission (February 28th, 2027) to be included in the proceedings.
 
 ---
 
@@ -82,16 +97,6 @@ OS = "Linux" => Browser != "Safari"
 The example above is illustrative. Competition benchmarks may contain different domains, parameter types, and constraints.
 
 ---
-
-## What participants submit
-
-Participants will submit:
-
-1. a **nickname** (or team name), used for the public ranking, which will be posted on this repository;
-2. a **prompt template** containing the literal placeholder `{SPECIFICATION}`;
-3. optionally, a short participant paper describing the prompt-engineering strategy, experimental evaluation, and lessons learned.
-
-A valid prompt template must contain `{SPECIFICATION}` exactly once or more. During execution, our runner replaces this placeholder with the textual specification of each benchmark SUT.
 
 ### Minimal prompt template example
 
@@ -179,7 +184,7 @@ During the development phase, participants can iteratively improve their prompts
 6. Use the feedback to improve the prompt.
 7. Submit the final prompt before the deadline.
 
-The known LLM will be disclosed to participants. It will be selected to be small enough to run, when possible, on consumer-grade laptops. All LLM executions will use temperature `0` to reduce randomness and improve reproducibility.
+During this phase, participants will use [`qwen3.5:9b`](https://ollama.com/library/qwen3.5:9b) as the development model. All LLM executions will use temperature `0` to reduce randomness and improve reproducibility.
 
 ---
 
@@ -277,11 +282,10 @@ cd PromptEngineeringCompetition4CT
 Install Ollama following the official Ollama instructions for your operating system. Then pull the known development model announced by the organizers.
 
 ```bash
-ollama pull <known-model-name>
+ollama pull qwen3.5:9b
+ollama pull embeddinggemma
 ollama serve
 ```
-
-Replace `<known-model-name>` with the model selected for the competition.
 
 ### 3. Create a prompt template
 
@@ -289,50 +293,37 @@ Create a file named `prompt.txt` with the `{SPEFICICATION}` placeholder where yo
 
 ### 4. Generate an IPM for one specification
 
+First consider creating a virtual environment
 ```bash
-python3 scripts/acts-ipm-runner/generate_ipm.py \
-  --provider local \
-  --model <known-model-name> \
-  --prompt-file prompt.txt \
-  --specification-file benchmarks/development/specifications/<specification-file>.txt \
-  --output-dir results \
-  --overwrite
-```
-
-The generated IPM will be saved in the `results/` directory as an `.acts` file.
-
-### 5. Check semantic equivalence of constraints
-
-Install the requirements for the equivalence checker.
-
-```bash
-cd scripts/acts-ipm-equivalence-checker
 python3 -m venv .venv
 . .venv/bin/activate
-python3 -m pip install -r requirements.txt
+python3 -m pip install -r scripts/competition-runner/requirements.txt
 ```
 
-Then compare a generated IPM with a reference IPM.
+Then, run the competition scorer against the public development benchmarks
 
 ```bash
-python3 acts_equiv.py \
-  ../../benchmarks/development/IPM/<reference-file>.acts \
-  ../../results/<generated-file>.acts
-```
-
-### 6. Run the complete development evaluation
-
-The complete competition runner will evaluate a submitted prompt against a benchmark set and compute the development score.
-
-Once available, the workflow will follow this structure:
-
-```bash
-python3 scripts/competition-runner/run_competition.py \
-  --benchmark-dir benchmarks/development \
+python3 scripts/competition-runner/competition_runner.py \
+  --provider local \
+  --model qwen3.5:9b \
   --prompt-file prompt.txt \
-  --model <known-model-name> \
-  --output-dir results/development-run
+  --specifications-dir benchmarks/development/specifications \
+  --references-dir benchmarks/development/IPM \
+  --output-dir results/dev-01
 ```
+
+Start with `results/dev-01/report.txt` for component scores and errors. The same directory contains `report.json` and the generated ACTS files. To try one benchmark, add `--spec-glob` with the exact filename of a specification from the development directory. Use a fresh output directory for each iteration.
+
+The default scorer uses `embeddinggemma` for semantic name matching.
+
+## Benchmarks and evaluation
+
+- **Development:** The [public specifications and reference IPMs](benchmarks/development/) are available now. Run the disclosed model, inspect the generated models and errors, and refine your prompt.
+- **Final offline evaluation:** The organizers evaluate every submitted prompt on hidden specifications using the disclosed model and a withheld model. The hidden set includes previously unpublished, literature-inspired, and synthetic benchmarks. The specifications and their reference IPMs remain hidden until submissions close. Official runs use temperature 0; participants do not choose other generation settings for the final evaluation.
+
+The runner scores parameter count, names and types, parameter values, and constraint equivalence against the reference IPMs. Unusable ACTS output receives zero for the affected benchmark. Constraints are compared by the sets of configurations they permit, rather than by their wording. The current scorer requires matching parameter names and types before it awards constraint credit; semantic name matching can still earn separate name credit.
+
+The current runner sums the raw benchmark scores over both models for the final ranking. Normalized scores are reported for interpretation. See the [scoring documentation](scripts/competition-runner/README.md#scoring) for the weights, name matching, and output details.
 
 ---
 
