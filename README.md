@@ -290,7 +290,7 @@ ollama serve
 
 ### 3. Create a prompt template
 
-Create a file named `prompt.txt` with the `{SPEFICICATION}` placeholder where you expect the textual SUT specification to be substituted.
+Create a file named `prompt.txt` with the `{SPECIFICATION}` placeholder where you expect the textual SUT specification to be substituted.
 
 ### 4. Generate an IPM for one specification
 
