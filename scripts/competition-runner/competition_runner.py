@@ -540,7 +540,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--host", help="override the Ollama host")
     parser.add_argument("--api-key-env", default="OLLAMA_API_KEY")
     parser.add_argument("--timeout", type=float, default=600.0)
-    parser.add_argument("--num-predict", type=int, default=8192)
+    parser.add_argument("--num-predict", type=int, default=None)
     parser.add_argument("--spec-glob", default="*.txt")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--name-similarity", choices=("embedding", "exact"), default="embedding")
@@ -562,7 +562,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         weights.validate()
         if args.timeout <= 0:
             raise CompetitionError("--timeout must be greater than zero")
-        if args.num_predict <= 0:
+        if args.num_predict is not None and args.num_predict <= 0:
             raise CompetitionError("--num-predict must be greater than zero")
         if not args.prompt_file.is_file():
             raise CompetitionError(f"prompt file not found: {args.prompt_file}")
