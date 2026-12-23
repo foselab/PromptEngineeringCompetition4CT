@@ -267,6 +267,16 @@ The precise scoring weights and thresholds will be documented before the competi
 
 ---
 
+## Evaluation setup
+
+The evaluation setup will consist in:
+- **Context window** of 32768.
+- **Thinking capabilities disabled**. This has been done to reduce the number of tokens used and also to ensure fairness among models and to make the scripts applicable both to models which support thinking and other which do not.
+- The **token budget** is the one supported by the model. The updated evaluation scripts automatically sets the maximum possible for the used LLM.
+- The server we are planning to use for the evaluation runs **ollama version 0.40.22**. Regarding model quantization, participants are supposed to use (this model)[https://ollama.com/library/qwen3.5:9b] with its own quantization.
+
+---
+
 ## Quick start: run a prompt locally
 
 The commands below illustrate the local development workflow. Exact model names and final scripts may be updated before the competition opens.
