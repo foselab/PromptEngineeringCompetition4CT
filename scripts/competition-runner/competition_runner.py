@@ -592,6 +592,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         references: Dict[str, Any] = {}
         for specification_path, reference_path in benchmark_files:
             try:
+                print (f"Processing benchmark: {specification_path.name} with reference IPM {reference_path.name}")
                 reference_model = checker.parse_model(reference_path)
                 checker.SMTModel(reference_model, checker.z3.Context())
                 references[specification_path.stem] = reference_model
