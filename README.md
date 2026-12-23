@@ -24,6 +24,10 @@ Include the literal placeholder `{SPECIFICATION}` at least once. The runner repl
 
 **Short paper:** Participants may prepare a short paper which should describe the prompt engineering strategy, evaluation, and lessons learned. This paper must be submitted within the Competition report submission (February 28th, 2027) to be included in the proceedings.
 
+## Current Ranking
+
+| Nickname | Date | Final Score | Normalized Score |
+| Haoqi Li | December 23, 2026 | 1491.3890 / 2730.0000 | 54.6296 / 100.0000 |
 ---
 
 ## Motivation
