@@ -79,6 +79,7 @@ def call_ollama(
         "model": model,
         "prompt": prompt,
         "stream": False,
+        "think": False,
     }
     if options:
         payload["options"] = options
