@@ -26,6 +26,8 @@ Include the literal placeholder `{SPECIFICATION}` at least once. The runner repl
 
 ## Current Ranking
 
+The following ranking is based only on the evaluation on **development models**. Additional models will be used when the competition closes.
+
 | Nickname | Date | Final Score | Normalized Score |
 | --- | --- | --- | --- |
 | Haoqi Li | December 23, 2026 | 1491.3890 / 2730.0000 | 54.6296 / 100.0000 |
