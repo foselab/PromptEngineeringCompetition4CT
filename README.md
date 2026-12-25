@@ -30,6 +30,7 @@ The following ranking is based only on the evaluation on **development models**.
 
 | Nickname | Date | Final Score | Normalized Score |
 | --- | --- | --- | --- |
+| PairwiseFox | December 25, 2026 | 1125.2908 / 1365.0000 | 82.4389 / 100.0000 |
 | Partha Sarathi Samal | December 24, 2026 | 992.0917 / 1365.0000 | 72.6807 / 100.0000 |
 | Haoqi Li | December 23, 2026 | 735.0205 / 1365.0000 | 53.8447 / 100.0000 |
 
